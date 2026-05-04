@@ -1,0 +1,29 @@
+
+
+### 1. Проектирование Базы Данных
+
+Сначала необходимо создать миграции для трех таблиц.
+
+#### Таблица categories (Категории)
+* id  primary key
+* name — название (string)
+* slug — уникальный идентификатор для URL (string)
+* timestamps
+
+#### Таблица products (Продукты)
+* id — primary key
+* category_id — внешний ключ (foreign key)
+* title — название (string)
+* description — описание (text)
+* price — цена (decimal 8,2)
+* stock_quantity — количество на складе (integer)
+* timestamps
+
+#### Таблица users (Управление персоналом — вместо обычной авторизации)
+* id — primary key
+* full_name — ФИО (string)
+* role — роль (enum: 'admin', 'editor', 'viewer')
+* is_active — статус доступа (boolean, default: true)
+* timestamps
+
+Необходимо разработать для всех таблиц CRUD с валидацией при необходимости
